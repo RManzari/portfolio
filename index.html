@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roberto Manzari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: #0a0a0a;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+  }
+
+  /* Two halves */
+  .panel {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transform: scale(1.04);
+    animation: revealImage 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .panel--left img {
+    animation-delay: 0.1s;
+  }
+
+  .panel--right img {
+    animation-delay: 0.3s;
+  }
+
+  @keyframes revealImage {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Center divider line */
+  .divider {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.15);
+    z-index: 2;
+    transform-origin: top center;
+    animation: drawLine 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+  }
+
+  @keyframes drawLine {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0% 0);
+    }
+  }
+
+  /* Name overlay */
+  .name {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .name h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(1.6rem, 4vw, 3.8rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #fff;
+    white-space: nowrap;
+    text-shadow: 0 2px 40px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    animation: fadeUpName 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+  }
+
+  @keyframes fadeUpName {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Subtle vignette on each panel for depth */
+  .panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.25) 100%);
+    pointer-events: none;
+  }
+
+  /* Mobile: stack vertically */
+  @media (max-width: 680px) {
+    .container {
+      flex-direction: column;
+    }
+
+    .panel {
+      width: 100%;
+      height: 50%;
+    }
+
+    .divider {
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      transform: translateY(-50%);
+      animation-name: drawLineH;
+    }
+
+    @keyframes drawLineH {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+      to {
+        clip-path: inset(0 0% 0 0);
+      }
+    }
+
+    .name h1 {
+      font-size: clamp(1.2rem, 6vw, 2rem);
+      letter-spacing: 0.25em;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="panel panel--left">
+    <!-- Replace src with your image -->
+    <img src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?w=1200&q=80" alt="Left image">
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="panel panel--right">
+    <!-- Replace src with your image -->
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80" alt="Right image">
+  </div>
+
+  <div class="name">
+    <h1>Roberto Manzari</h1>
+  </div>
+</div>
+
+</body>
+</html>
